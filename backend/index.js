@@ -368,18 +368,22 @@ app.use((error, req, res, next) => {
 });
 
 
+
 // =======================================================
-// 7. RUN SERVER
+// 7. EXPORT APP & RUN LOCAL SERVER
 // =======================================================
 
+module.exports = app;
 
-app.listen(PORT, () => {
-  console.log(`FSJ Backend running on http://localhost:${PORT}`);
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`FSJ Backend running on http://localhost:${PORT}`);
 
-  if (!emailConfigured) {
-    console.warn('PERINGATAN: Konfigurasi SMTP belum lengkap.');
-  } else {
-    console.log('Konfigurasi SMTP sudah tersedia.');
-  }
-});
+    if (!emailConfigured) {
+      console.warn('PERINGATAN: Konfigurasi SMTP belum lengkap.');
+    } else {
+      console.log('Konfigurasi SMTP sudah tersedia.');
+    }
+  });
+}
 
